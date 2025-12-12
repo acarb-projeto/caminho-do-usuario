@@ -72,7 +72,7 @@ function App() {
         {/* Páginas abertas (sem login obrigatório) */}
         <Route path="/mecanicos" element={<ListaMecanicos />} />
         <Route path="/mecanico/:id" element={<PerfilMecanico />} />
-        <Route path="/orcamento" element={<VehicleForm />} />
+        <Route path="/orcamento-servico" element={<VehicleForm />} />
         <Route path="/sobre" element={<Sobre />} />
         <Route path="/equipe" element={<Equipe />} />
         <Route path="/contato" element={<Contato />} />

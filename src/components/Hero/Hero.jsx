@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 const Hero = () => {
   const orcamento = () => {
-    window.location.href = '/orcamento';
+    window.location.href = '/orcamento-servico';
   }
   return (
     <section className={styles.hero}>
