@@ -1,0 +1,57 @@
+type User @table {
+  email: String!
+  displayName: String!
+  userType: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  profilePicture: String
+  location: String
+  rating: Float
+}
+
+type ServiceRequest @table {
+  customer: User!
+  serviceType: String!
+  location: String!
+  status: String!
+  createdAt: Timestamp!
+  description: String
+  vehicleDetails: String
+  estimatedCost: Float
+  assignedMechanic: User
+  actualCost: Float
+}
+
+type ServiceOffer @table {
+  serviceRequest: ServiceRequest!
+  mechanic: User!
+  estimatedCost: Float!
+  createdAt: Timestamp!
+  status: String!
+  estimatedCompletionTime: Timestamp
+}
+
+type Review @table {
+  serviceRequest: ServiceRequest!
+  customer: User!
+  mechanic: User!
+  rating: Int!
+  createdAt: Timestamp!
+  comment: String
+}
+
+type Message @table {
+  serviceRequest: ServiceRequest!
+  sender: User!
+  receiver: User!
+  content: String!
+  createdAt: Timestamp!
+}
+
+type LocationUpdate @table {
+  serviceRequest: ServiceRequest!
+  mechanic: User!
+  latitude: Float!
+  longitude: Float!
+  timestamp: Timestamp!
+}
